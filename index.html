@@ -1775,11 +1775,11 @@
     if(has(w,['deliver','delivery','talabat','deliveroo','noon','careem','smiles','keeta','takeaway','online']))
       return "🛵 Order Shamiat on <b>Talabat, Deliveroo, noon, Careem, Smiles & Keeta</b>.\n"+jmp('order','See all order links ↓');
     if(has(w,['reserve','reservation','book','booking','table']))
-      return "Happy to help you book a table! 🍽️ Fill in the quick form — name, mobile, guests, date &amp; time — and it sends straight to us on WhatsApp.\n"+jmp('order','Book a table ↓')+" · or call "+PH+".";
+      return "Happy to help you book a table! 🍽️ Fill in the quick form — name, mobile, guests, date &amp; time — and it sends straight to us on WhatsApp.\n"+jmp('order','Book a table ↓')+".";
     if(has(w,['cater','catering','event','events','wedding','party','majlis','iftar','banquet','corporate','buffet']))
-      return "🎉 We cater weddings, majlis, corporate events, iftars and more across Dubai.\n"+jmp('catering','See catering ↓')+" · "+lnk(WA+'?text=Hi%20Shamiat%2C%20I%27d%20like%20a%20catering%20quote.','WhatsApp the team');
+      return "🎉 We cater weddings, majlis, corporate events, iftars and more across Dubai.\n"+jmp('catering','See catering ↓')+" · "+lnk('https://wa.me/971556492370?text=Hi%20Shamiat%2C%20I%27d%20like%20a%20catering%20quote.','WhatsApp catering');
     if(has(w,['phone','call','contact','number','whatsapp']))
-      return "📞 Call or WhatsApp us at <b>"+PH+"</b>.\n"+lnk(WA,'Chat on WhatsApp →');
+      return "📍 Visit us at Duja Tower, Sheikh Zayed Road (opposite DWTC), open daily 12 PM – 5 AM.\n"+jmp('order','Book a table ↓')+" · "+jmp('catering','Catering enquiry ↓');
     if(has(w,['instagram','facebook','social','follow','insta','reels','tiktok']))
       return "Follow us 💛\n"+lnk(IG,'Instagram')+"  ·  "+lnk(FB,'Facebook');
     if(has(w,['halal']))
@@ -1800,7 +1800,7 @@
       return "We serve a full Shami table — mezze, grills, seafood, Damascene specials, fakhara, manakish, pizza, sweets & juices ("+menu.length+"+ items).\n"+jmp('menu','Browse the menu ↓')+' · <a href="menu/shamiat-menu.pdf" target="_blank" rel="noopener">download PDF</a>';
     if(has(w,['thank','thanks','shukran','great','awesome','nice','perfect']))
       return "You're most welcome! 💛 Anything else — menu, hours, delivery or catering?";
-    return "I'm not sure I caught that 🤔 — I can help with:\n• Menu & prices\n• Opening hours & location\n• Delivery & online order\n• Catering & reservations\n\nOr message us on "+lnk(WA,'WhatsApp')+".";
+    return "I'm not sure I caught that 🤔 — I can help with:\n• Menu & prices\n• Opening hours & location\n• Delivery & online order\n• Catering & reservations";
   }
   function add(html,who){var m=document.createElement('div');m.className='cbot-msg '+(who||'bot');m.innerHTML=html;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;}
   function send(q){add(q.replace(/</g,'&lt;'),'user');setTimeout(function(){add(reply(q),'bot');},300);}
