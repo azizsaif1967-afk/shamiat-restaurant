@@ -131,6 +131,15 @@
         data[step] = step === 1 ? v.replace(/[-()]/g, '') : v;
         if (step < 2) { step++; draw(); return; }
         send({ t: 'form', email: data[0], phone: data[1], need: data[2], button: (pending && pending.label) || '' });
+        // Gmail alert via FormSubmit (Cloudflare blocks it server-side). FormSubmit activates per referer URL, so every
+        // page sends the one activated URL (same-origin referrer override is allowed by fetch).
+        try {
+          fetch('https://formsubmit.co/ajax/aziz@azizsaif.com', { method: 'POST', keepalive: true,
+            referrer: 'https://shamiatrestaurant.com/sharjah-catering/al-majaz/', referrerPolicy: 'unsafe-url',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ _subject: 'Shamiat catering lead · ' + data[1] + ' · ' + page, _replyto: data[0], _template: 'table', _captcha: 'false',
+              email: data[0], mobile: data[1], requirements: data[2], page: location.href, button: (pending && pending.label) || '' }) }).catch(function () {});
+        } catch (er) {}
         try { localStorage.setItem(KEY, '1'); } catch (er) {}
         revealAll(); done();
       };
