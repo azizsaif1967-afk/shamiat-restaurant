@@ -134,7 +134,8 @@
         // Gmail alert via FormSubmit (Cloudflare blocks it server-side). FormSubmit activates per referer URL, so every
         // page sends the one activated URL (same-origin referrer override is allowed by fetch).
         try {
-          fetch('https://formsubmit.co/ajax/aziz@azizsaif.com', { method: 'POST', keepalive: true,
+          // no keepalive: Chrome drops keepalive requests that need a CORS preflight (JSON). Modal stays open, page doesn't unload.
+          fetch('https://formsubmit.co/ajax/aziz@azizsaif.com', { method: 'POST',
             referrer: 'https://shamiatrestaurant.com/sharjah-catering/al-majaz/', referrerPolicy: 'unsafe-url',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({ _subject: 'Shamiat catering lead · ' + data[1] + ' · ' + page, _replyto: data[0], _template: 'table', _captcha: 'false',
