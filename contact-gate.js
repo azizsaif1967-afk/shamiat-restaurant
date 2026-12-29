@@ -101,24 +101,31 @@
     '.cg-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cg-opts button{padding:14px 8px;border:2px solid #222;border-radius:10px;background:#fff;color:#111;font:700 16px system-ui,sans-serif;cursor:pointer}.cg-opts button[aria-pressed=true]{background:#111;color:#fff}.cg-err a{color:#c00;font-weight:700}.cg-box h3:focus{outline:0}' +
     '.cg-sum{white-space:pre-wrap;word-break:break-word;background:#f4efe6;color:#111;border-radius:10px;padding:12px;margin:0 0 12px;font:14px/1.5 system-ui,sans-serif;text-align:start}' +
     '.cg-dots{display:flex;gap:6px;margin-bottom:12px}.cg-dots i{flex:1;height:4px;border-radius:2px;background:#ddd}.cg-dots i.on{background:#c00}' +
-    '.cg-x{float:right;background:none;border:0;font-size:22px;cursor:pointer;color:#111}.cg-big{font-size:24px;font-weight:800;margin:6px 0 4px;color:#111}';
+    '.cg-x{float:right;background:none;border:0;font-size:22px;cursor:pointer;color:#111}.cg-row button.on,.cg-combo.on{outline:3px solid #c00}.cg-combo{display:block;width:100%;text-align:start;margin:0 0 8px;padding:12px 14px;border:1px solid #bbb;border-radius:10px;background:#fff;color:#111;font:inherit;cursor:pointer}.cg-combo span{display:block;font-size:14px;color:#444}.cg-sizes{flex-wrap:wrap;margin-bottom:10px}.cg-f select{width:100%;font:inherit;font-size:16px;padding:11px;border:1px solid #bbb;border-radius:8px;background:#fff;color:#111}.cg-list{list-style:none;margin:8px 0;padding:0;max-height:190px;overflow:auto}.cg-list li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;color:#111}.cg-list button{background:none;border:0;font-size:22px;min-width:44px;min-height:40px;color:#c00;cursor:pointer}[data-geo]{width:100%;min-height:46px;margin-bottom:8px;border:2px solid #222;border-radius:10px;background:#fff;color:#111;font:700 15px system-ui,sans-serif;cursor:pointer}.cg-start{flex:1 1 360px;max-width:520px}.cg-start .cg-row{display:flex;flex-wrap:wrap;gap:10px}.cg-start button{flex:1 1 40%;min-height:50px;font:inherit;font-weight:700;border:0;border-radius:10px;background:#25D366;color:#06311A;cursor:pointer}.cg-big{font-size:24px;font-weight:800;margin:6px 0 4px;color:#111}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var pending = null, lastFocus = null;
   var CATERING = '971556492370', MIN = 50; // catering minimum; the restaurant number takes any party size
   var Q = AR ? {
-    city: 'في أي مدينة؟', where: 'ما هو العنوان؟', when: 'كم عدد الضيوف ومتى؟', who: 'كيف نتواصل معك؟', how: 'كيف تود الإرسال؟',
+    city: 'في أي مدينة؟', where: 'ما هو العنوان؟', many: 'كم عدد الضيوف؟', orType: 'أو اكتب العدد', food: 'اختر قائمة جاهزة', own: 'لا، سأختار بنفسي', ownNote: 'اختر الأطباق من قائمتنا واحداً تلو الآخر', dishes: 'اختر أطباقك', addDish: 'أضف طبقاً', noDish: 'يرجى إضافة طبق واحد على الأقل.', remove: 'حذف', when: 'متى المناسبة؟', occ: 'نوع المناسبة', pin: 'موقع خرائط جوجل (اختياري)', pinPh: 'الصق رابط خرائط جوجل', here: '📍 استخدم موقعي الحالي', getting: 'جارٍ تحديد موقعك…', pinOk: 'تمت إضافة الموقع.', pinNo: 'تعذر تحديد الموقع. يرجى لصق رابط خرائط جوجل.', pinBad: 'يرجى لصق رابط خرائط جوجل أو ترك الحقل فارغاً.', guests: 'ضيف', start: 'ابدأ بعدد الضيوف. يستغرق دقيقة واحدة.', past: 'هذا الوقت قد مضى. يرجى اختيار وقت لاحق.', who: 'كيف نتواصل معك؟', how: 'كيف تود الإرسال؟',
     area: 'المنطقة', addr: 'العنوان (المبنى / الشارع / رقم الفيلا)', other: 'إمارة أخرى', next: 'التالي', back: 'رجوع',
     wa: 'إرسال عبر واتساب', form: 'إرسال النموذج', formNote: 'أرسل النموذج وسنتواصل معك، أو أكمل على واتساب.',
     need: 'يرجى إكمال كل الحقول.', phone: 'يرجى إدخال رقم جوال صحيح.', min: 'الحد الأدنى للتموين 50 ضيفاً. للطلبات الأصغر اتصل بالمطعم:',
     sending: 'جارٍ الإرسال…', ok: 'شكرًا! وصلنا طلبك.', okNote: 'سنتواصل معك على الرقم الذي أدخلته.', fail: 'تعذر الإرسال. يرجى الإرسال عبر واتساب.', step: 'الخطوة'
   } : {
-    where: 'Where in Dubai is your event?', when: 'How many guests, and when?', who: 'How do we reach you?', how: 'How would you like to send it?',
+    where: 'Where in Dubai is your event?', many: 'How many guests?', orType: 'Or type the number', food: 'Choose a combo', own: 'No, I will choose myself', ownNote: 'Pick dishes from our menu, one by one', dishes: 'Choose your dishes', addDish: 'Add a dish', noDish: 'Please add at least one dish.', remove: 'Remove', when: 'When is it?', occ: 'Occasion', pin: 'Google Maps pin (optional)', pinPh: 'Paste a Google Maps link', here: '📍 Use my current location', getting: 'Getting your location…', pinOk: 'Pin added.', pinNo: 'Location is not available. Please paste a Google Maps link.', pinBad: 'Please paste a Google Maps link, or leave the pin empty.', guests: 'guests', start: 'Start with the number of guests. It takes one minute.', past: 'That time has already passed. Please choose a later time.', who: 'How do we reach you?', how: 'How would you like to send it?',
     area: 'Area', addr: 'Local address (building / street / villa no.)', other: 'Other emirate', next: 'Next', back: 'Back',
     wa: 'Send on WhatsApp', form: 'Submit the form', formNote: 'Submit the form and we contact you, or continue on WhatsApp.',
     need: 'Please fill in every field.', phone: 'Please enter a valid mobile number.', min: 'Catering starts from 50 guests. For a smaller order, call the restaurant:',
     sending: 'Sending…', ok: 'Thank you! We have your request.', okNote: 'We will contact you on the number you gave.', fail: 'Could not send. Please use WhatsApp instead.', step: 'Step'
   };
+  // Combos = the 4 packages shown on /catering/. No prices (Aziz decides those first).
+  var COMBOS = AR ? [['طاولة المقبلات', 'مقبلات باردة وساخنة مع خبز طازج وصلصات'], ['وليمة المشاوي على الفحم', 'مشاوي مشكلة وريش وكباب وشيش طاووق مع الرز والصلصات'], ['وليمة المنسف والأوزي', 'منسف أو أوزي بالخروف الكامل على الطريقة التقليدية'], ['البوفيه الشامي الكامل', 'مقبلات ومشاوي وأطباق رئيسية وحلويات، مع تجهيز كامل']]
+    : [['Mezze Table', 'Cold and hot mezze with fresh-baked bread and dips'], ['Charcoal Grill Feast', 'Mixed grills, chops, kebabs and shish tawook with rice and sauces'], ['Mansaf & Oze Banquet', 'Whole-lamb mansaf or oze, served the traditional way'], ['Full Shami Buffet', 'Mezze, grills, mains and sweets, with full set-up']];
+  var OCC = AR ? ['عرس / خطوبة', 'شركة', 'إفطار / سحور رمضان', 'مجلس / عائلة', 'عيد ميلاد / عقيقة', 'معرض (المركز التجاري العالمي)', 'أخرى'] : ['Wedding / engagement', 'Corporate', 'Ramadan iftar / suhoor', 'Majlis / family', 'Birthday / aqiqah', 'Exhibition (DWTC)', 'Other'];
+  var SIZES = [50, 75, 100, 150, 200];
+  // Dishes of /menu/: [English, Arabic, dishes]. Update when the menu changes.
+  var DISHES = [["Salads & Appetizers", "مقبلات", ["Fattoush", "Tabbouleh", "Rocca Salad", "Arabic Salad", "Yalanji", "Hummus", "Hummus with Meat", "Mutabal", "Baba Ghanouj", "Muhammara", "Fried Kibbeh", "Fatteh Salad", "Falafel", "Shamiat Breakfast", "Family Mix Mezze"]], ["Soups & Fattah", "شوربات وفتّة", ["Lentil Soup", "Chicken Soup", "Mushroom Soup", "Fattah (ghee or oil)", "Fattah with Meat & Pine Nuts", "Foul"]], ["From the Charcoal Grill", "على الفحم", ["Lamb Chops", "Lamb Shank", "Mixed Grill", "Shish Tawook", "Kabab (Grilled / Halaby)", "Grilled Chicken (Whole / Half)", "Kibbeh Grilled", "Sirloin Steak"]], ["Seafood", "مأكولات بحرية", ["Grilled Seafood", "Grilled Salmon", "Grilled Shrimp"]], ["Shamiat Specials", "أطباق شامية", ["Musakhan Chicken", "Oze Lamb Special", "Special Shamiat", "Jordanian Mansaf", "Mansaf Mlahea", "Sausages with Tongues", "Lamb with Vine Leaves", "Kibbeh in Laban", "Zucchini in Laban", "Meat in Yoghurt", "Shish Barak"]], ["Fakhara from the Oven", "فخارة", ["Eggs with Kawarma", "Eggs with Sujok", "Potato & Meat", "Lamb Tongues", "Mushroom & Meat", "Chicken Liver", "Kufta Tomato", "Kufta Tahina", "Lamb Marrow", "Grilled Halloumi"]], ["Manakeesh & Bakery", "مناقيش", ["Zaatar", "Cheese with Thyme", "Labneh", "Muhammara", "Spinach", "Soujouk & Cheese", "Cheese & Meat", "Shamiat Special", "Falafel Veg", "Mujarmasha Meat"]], ["Burgers & Sandwiches", "سندويشات", ["Burger (Beef / Chicken)", "Chicken Shawarma", "Tawook Sandwich", "Zinger", "Kebab Wrap", "Sausage", "Falafel Sandwich", "Halloumi Grilled", "Musakhan Sandwich"]], ["Pizza", "بيتزا", ["Margarita", "Pepperoni", "BBQ Chicken", "Mixed Vegetables", "Galzony"]], ["Sweets", "حلويات", ["Shamiat Kunafa", "Kunafa Ice Cream", "Lazaqiat", "Cotton Candy Ice Cream", "Rice Pudding"]], ["Drinks", "مشروبات", ["My Cocktail", "Avocado", "Pomegranate", "Orange", "Apple", "Pineapple", "Watermelon", "Carrot", "Lemon & Mint", "Ayran", "Cappuccino", "Café Latte", "Espresso", "Seasonal Herbs", "Tea"]]];
   function openGate(target) {
     pending = target; lastFocus = document.activeElement;
     var num = pending.num || CATERING, min = num === CATERING ? MIN : 1;
@@ -126,8 +133,8 @@
     if (v.c !== 'dxb') { v.c = 'dxb'; v.a = v.ad = ''; } // catering is Dubai only: drop areas saved for other emirates
     var here = location.pathname.match(/\/(catering)\/(?:([a-z0-9-]+)\/)?/) || [];
     if (!v.a && here[2]) v.a = nice(here[2]);
-    var pf = document.getElementById('qform'); // catering page form already filled: carry its answers over
-    if (pf) [['n', 'name'], ['m', 'mobile'], ['g', 'guests'], ['d', 'date']].forEach(function (x) { var el = pf.elements[x[1]]; if (el && el.value) v[x[0]] = el.value; });
+    if (target.guests) v.g = target.guests;
+    v.f = v.f || []; var cat = min > 1; // combos and occasion are for catering only
     var today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10), step = 0, busy = false;
 
     var m = document.createElement('div'); m.className = 'cg-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'cg-title');
@@ -141,24 +148,37 @@
     var fld = function (id, label, attrs) { return '<div class="cg-f"><label for="cg-' + id + '">' + label + '</label><input id="cg-' + id + '" value="' + esc(v[id] || '') + '" ' + attrs + '></div>'; };
     var X = '<button type="button" class="cg-x" aria-label="' + T.close + '">×</button>';
     var err = function (html) { m.querySelector('.cg-err').innerHTML = html; return false; };
+    var combo = function (val, title, note) { return '<button type="button" class="cg-combo' + (v.k === val ? ' on' : '') + '" data-combo="' + esc(val) + '"><b>' + esc(title) + '</b><span>' + esc(note) + '</span></button>'; };
     var STEPS = [
+      { q: Q.many, ids: ['g'], html: function () {
+        return (cat ? '<div class="cg-row cg-sizes">' + SIZES.map(function (n) { return '<button type="button" data-size="' + n + '"' + (+v.g === n ? ' class="on"' : '') + '>' + n + '</button>'; }).join('') + '</div>' : '') +
+          fld('g', cat ? Q.orType + ' (' + min + '+)' : T.f.g, 'type="number" inputmode="numeric" min="' + min + '" max="5000"'); },
+        ok: function () { return +v.g >= min || err(Q.min + ' <a class="cg-call" href="tel:+971547816266" dir="ltr">+971 54 781 6266</a>'); } },
+      { q: Q.food, skip: function () { return !cat; }, html: function () {
+        return COMBOS.map(function (c, i) { return combo(c[0], (i + 1) + '. ' + c[0], c[1]); }).join('') + combo('own', Q.own, Q.ownNote); } },
+      { q: Q.dishes, skip: function () { return !cat || v.k !== 'own'; }, ids: [], html: function () {
+        return '<div class="cg-f"><label for="cg-dish">' + Q.addDish + '</label><select id="cg-dish"><option value="">' + Q.addDish + '</option>' + DISHES.map(function (c) { return '<optgroup label="' + esc(AR ? c[1] : c[0]) + '">' + c[2].map(function (d) { return '<option>' + esc(d) + '</option>'; }).join('') + '</optgroup>'; }).join('') + '</select></div><ul class="cg-list">' +
+          v.f.map(function (d, i) { return '<li>' + esc(d) + '<button type="button" data-del="' + i + '" aria-label="' + Q.remove + ' ' + esc(d) + '">×</button></li>'; }).join('') + '</ul>'; },
+        ok: function () { return v.f.length > 0 || err(Q.noDish); } },
+      { q: Q.when, ids: ['d', 't'], html: function () {
+        return '<div class="cg-2">' + fld('d', T.f.d, 'type="date" min="' + today + '"') + fld('t', T.f.t, 'type="time"') + '</div>' + (cat ? '<div class="cg-f"><label for="cg-o">' + Q.occ + '</label><select id="cg-o">' + OCC.map(function (o) { return '<option' + (o === v.o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></div>' : ''); },
+        ok: function () { if (cat) v.o = $('o').value; return v.d + 'T' + v.t >= new Date(Date.now() + 144e5).toISOString().slice(0, 16) || err(Q.past); } }, // Dubai time
       { q: Q.where, ids: ['a', 'ad'], html: function () {
         return fld('a', Q.area, 'list="cg-areas" maxlength="60" autocomplete="address-level2"') + '<datalist id="cg-areas">' + (AREAS[v.c] || []).map(function (s) { return '<option value="' + nice(s) + '">'; }).join('') + '</datalist>' +
-          fld('ad', Q.addr, 'maxlength="160" autocomplete="street-address"'); } },
-      { q: Q.when, ids: ['g', 'd', 't'], html: function () {
-        return fld('g', T.f.g + (min > 1 ? ' (' + min + '+)' : ''), 'type="number" inputmode="numeric" min="' + min + '" max="5000"') + '<div class="cg-2">' + fld('d', T.f.d, 'type="date" min="' + today + '"') + fld('t', T.f.t, 'type="time"') + '</div>'; },
-        ok: function () {
-          if (!(+v.g >= min)) return err(Q.min + ' <a class="cg-call" href="tel:+971547816266" dir="ltr">+971 54 781 6266</a>');
-          return v.d >= today || err(Q.need); } },
+          fld('ad', Q.addr, 'maxlength="160" autocomplete="street-address"') +
+          fld('p', Q.pin, 'type="url" inputmode="url" dir="ltr" maxlength="500" placeholder="' + Q.pinPh + '"') + '<button type="button" data-geo>' + Q.here + '</button><p class="cg-geo" role="status"></p>'; },
+        ok: function () { v.p = $('p').value.trim(); return !v.p || /^https:\/\/(maps\.app\.goo\.gl|goo\.gl|share\.google|(www\.|maps\.)?google\.[a-z.]+)\//i.test(v.p) || err(Q.pinBad); } },
       { q: Q.who, ids: ['n', 'm'], html: function () { return fld('n', T.f.n, 'autocomplete="name" maxlength="60"') + fld('m', T.f.m, 'type="tel" autocomplete="tel" inputmode="tel" placeholder="05x xxx xxxx"'); },
         ok: function () { v.m = v.m.replace(/[-()\s]/g, ''); return /^\+?[0-9]{7,15}$/.test(v.m) || err(Q.phone); } },
       { q: Q.how, html: function () { return '<pre class="cg-sum">' + esc(brief()) + '</pre><p>' + Q.formNote + '</p><div class="cg-row"><button type="button" class="cg-wa" data-send="wa">' + Q.wa + '</button><button type="button" class="cg-go" data-send="form">' + Q.form + '</button></div>'; } }
     ];
-    function brief() { return 'Name: ' + v.n + '\nMobile: ' + v.m + '\nCity: Dubai\nArea: ' + v.a + '\nAddress: ' + v.ad + '\nGuests: ' + v.g + '\nDate: ' + v.d + '\nTime: ' + v.t; }
+    function brief() { return 'Name: ' + v.n + '\nMobile: ' + v.m + '\nCity: Dubai\nArea: ' + v.a + '\nAddress: ' + v.ad + (v.p ? '\nGoogle pin: ' + v.p : '') + '\nGuests: ' + v.g + '\nDate: ' + v.d + '\nTime: ' + v.t + (cat ? '\nOccasion: ' + v.o + '\nFood: ' + (v.k === 'own' ? v.f.join(', ') : v.k) : ''); }
+    var live = function () { return STEPS.filter(function (s) { return !s.skip || !s.skip(); }); };
+    var move = function (d) { var l = live(); step = STEPS.indexOf(l[l.indexOf(STEPS[step]) + d]); draw(); };
     function draw() {
-      var s = STEPS[step];
-      m.innerHTML = '<form class="cg-box" novalidate>' + X + '<div class="cg-dots" aria-hidden="true">' + STEPS.map(function (_, i) { return '<i' + (i <= step ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
-        '<p>' + Q.step + ' ' + (step + 1) + ' / ' + STEPS.length + '</p><h3 id="cg-title" tabindex="-1">' + s.q + '</h3>' + s.html() + '<div class="cg-err" role="alert"></div>' +
+      var s = STEPS[step], l = live(), at = l.indexOf(s);
+      m.innerHTML = '<form class="cg-box" novalidate>' + X + '<div class="cg-dots" aria-hidden="true">' + l.map(function (_, i) { return '<i' + (i <= at ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
+        '<p>' + Q.step + ' ' + (at + 1) + ' / ' + l.length + '</p><h3 id="cg-title" tabindex="-1">' + s.q + '</h3>' + s.html() + '<div class="cg-err" role="alert"></div>' +
         '<div class="cg-row">' + (step ? '<button type="button" data-back>' + Q.back + '</button>' : '') + (s.ids ? '<button type="submit" class="cg-go">' + Q.next + '</button>' : '') + '</div></form>';
       m.querySelector('.cg-x').onclick = close;
       (m.querySelector('input') || $('title')).focus();
@@ -168,14 +188,24 @@
       (s.ids || []).forEach(function (id) { v[id] = $(id).value.trim(); });
       if ((s.ids || []).some(function (id) { return !v[id]; })) return err(Q.need);
       if (s.ok && s.ok() !== true) return;
-      step++; draw();
+      move(1);
     }
     m.addEventListener('submit', function (e) { e.preventDefault(); e.stopPropagation(); if (STEPS[step].ids) next(); });
     m.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      if ('back' in b.dataset) { (STEPS[step].ids || []).forEach(function (id) { v[id] = $(id).value.trim(); }); step--; draw(); }
+      if ('back' in b.dataset) { (STEPS[step].ids || []).forEach(function (id) { v[id] = $(id).value.trim(); }); if ($('p')) v.p = $('p').value.trim(); move(-1); }
+      else if (b.dataset.size) { $('g').value = b.dataset.size; next(); }
+      else if (b.dataset.combo) { v.k = b.dataset.combo; move(1); }
+      else if (b.dataset.del) { v.f.splice(+b.dataset.del, 1); draw(); }
+      else if ('geo' in b.dataset) {
+        var st = m.querySelector('.cg-geo'), no = function () { st.textContent = Q.pinNo; };
+        if (!navigator.geolocation) return no();
+        st.textContent = Q.getting;
+        navigator.geolocation.getCurrentPosition(function (r) { if ($('p')) { $('p').value = 'https://www.google.com/maps?q=' + r.coords.latitude.toFixed(6) + ',' + r.coords.longitude.toFixed(6); st.textContent = Q.pinOk; err(''); } }, no, { enableHighAccuracy: true, timeout: 15000 });
+      }
       else if (b.dataset.send && !busy) finish(b.dataset.send);
     });
+    m.addEventListener('change', function (e) { if (e.target.id === 'cg-dish' && e.target.value) { if (v.f.indexOf(e.target.value) < 0) v.f.push(e.target.value); draw(); $('dish').focus(); } });
     function finish(how) {
       busy = true;
       var text = brief(), where = v.a + ', Dubai';
@@ -190,7 +220,7 @@
           method: 'POST', referrer: 'https://shamiatrestaurant.com/sharjah-catering/al-majaz/', referrerPolicy: 'unsafe-url',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ _subject: 'Shamiat ' + (min > 1 ? 'catering' : 'restaurant') + ' lead · ' + v.g + ' guests · ' + where + ' · ' + v.d, _template: 'table', _captcha: 'false',
-            name: v.n, mobile: v.m, guests: v.g, city: 'Dubai', area: v.a, address: v.ad, date: v.d, time: v.t, sent_by: how === 'wa' ? 'WhatsApp' : 'Form (please contact them)', page: location.href, button: (pending && pending.label) || '' })
+            name: v.n, mobile: v.m, guests: v.g, city: 'Dubai', area: v.a, address: v.ad, date: v.d, time: v.t, occasion: cat ? v.o : '', food: cat ? (v.k === 'own' ? v.f.join(', ') : v.k) : '', google_pin: v.p || '', sent_by: how === 'wa' ? 'WhatsApp' : 'Form (please contact them)', page: location.href, button: (pending && pending.label) || '' })
         }).then(function (r) { return r.json(); }).then(function (r) { if (String(r.success) !== 'true') throw 0; });
       } catch (er) { mail = Promise.reject(er); }
       // keep any text a page form (e.g. order builder) already put in the WhatsApp link
@@ -242,7 +272,15 @@
     return null;
   };
 
-  function init() { if (unlocked()) return; maskText(document.body); }
+  function shortForm() {
+    var f = document.getElementById('qform'); if (!f) return;
+    var d = document.createElement('div'); d.className = 'cg-start'; if (f.id) d.id = 'qform-start';
+    d.innerHTML = '<h3>' + Q.many + '</h3><p>' + Q.start + '</p><div class="cg-row">' + SIZES.map(function (n) { return '<button type="button" data-size="' + n + '">' + n + ' ' + Q.guests + '</button>'; }).join('') + '<button type="button" data-size="">' + Q.orType + '</button></div>';
+    d.onclick = function (e) { var b = e.target.closest('button'); if (b) openGate({ k: 'wa', num: CATERING, url: '', guests: b.dataset.size, label: 'guest-buttons' }); };
+    f.replaceWith(d);
+  }
+  function init() {
+    shortForm(); if (unlocked()) return; maskText(document.body); }
   /* voice agent (Gemini Live): self-hosted copy of azizsaif.com/voice/agent.js */
   var vs = document.createElement('script'); vs.src = 'https://shamiatrestaurant.com/voice.js'; vs.defer = true;
   Object.assign(vs.dataset, { agent: 'shamiat', float: '', color: '#C45A3D', bottom: '96', bottomMobile: '150', label: 'Talk to us · تحدث معنا', hint: AR ? 'بالعربية أو الإنجليزية. أخبرنا عن مناسبتك وسنرتب عرض السعر.' : 'English or Arabic. Tell us about your event and we arrange your quote.' });
