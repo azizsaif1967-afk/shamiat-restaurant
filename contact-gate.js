@@ -101,19 +101,19 @@
     '.cg-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cg-opts button{padding:14px 8px;border:2px solid #222;border-radius:10px;background:#fff;color:#111;font:700 16px system-ui,sans-serif;cursor:pointer}.cg-opts button[aria-pressed=true]{background:#111;color:#fff}.cg-err a{color:#c00;font-weight:700}.cg-box h3:focus{outline:0}' +
     '.cg-sum{white-space:pre-wrap;word-break:break-word;background:#f4efe6;color:#111;border-radius:10px;padding:12px;margin:0 0 12px;font:14px/1.5 system-ui,sans-serif;text-align:start}' +
     '.cg-dots{display:flex;gap:6px;margin-bottom:12px}.cg-dots i{flex:1;height:4px;border-radius:2px;background:#ddd}.cg-dots i.on{background:#c00}' +
-    '.cg-x{float:right;background:none;border:0;font-size:22px;cursor:pointer;color:#111}.cg-row button.on,.cg-combo.on{outline:3px solid #c00}.cg-combo{display:block;width:100%;text-align:start;margin:0 0 8px;padding:12px 14px;border:1px solid #bbb;border-radius:10px;background:#fff;color:#111;font:inherit;cursor:pointer}.cg-combo span{display:block;font-size:14px;color:#444}.cg-sizes{flex-wrap:wrap;margin-bottom:10px}.cg-f select{width:100%;font:inherit;font-size:16px;padding:11px;border:1px solid #bbb;border-radius:8px;background:#fff;color:#111}.cg-list{list-style:none;margin:8px 0;padding:0;max-height:190px;overflow:auto}.cg-list li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;color:#111}.cg-list button{background:none;border:0;font-size:22px;min-width:44px;min-height:40px;color:#c00;cursor:pointer}[data-geo]{width:100%;min-height:46px;margin-bottom:8px;border:2px solid #222;border-radius:10px;background:#fff;color:#111;font:700 15px system-ui,sans-serif;cursor:pointer}.cg-start{flex:1 1 360px;max-width:520px}.cg-start .cg-row{display:flex;flex-wrap:wrap;gap:10px}.cg-start button{flex:1 1 40%;min-height:50px;font:inherit;font-weight:700;border:0;border-radius:10px;background:#25D366;color:#06311A;cursor:pointer}.cg-big{font-size:24px;font-weight:800;margin:6px 0 4px;color:#111}';
+    '.cg-x{float:right;background:none;border:0;font-size:22px;cursor:pointer;color:#111}.cg-row button.on,.cg-combo.on{outline:3px solid #c00}.cg-combo{display:block;width:100%;text-align:start;margin:0 0 8px;padding:12px 14px;border:1px solid #bbb;border-radius:10px;background:#fff;color:#111;font:inherit;cursor:pointer}.cg-combo span{display:block;font-size:14px;color:#444}.cg-sizes{flex-wrap:wrap;margin-bottom:10px}.cg-f select{width:100%;font:inherit;font-size:16px;padding:11px;border:1px solid #bbb;border-radius:8px;background:#fff;color:#111}.cg-menu{max-height:46vh;overflow:auto;border:1px solid #bbb;border-radius:10px}.cg-menu summary{padding:12px 14px;font-weight:700;cursor:pointer;background:#f4f4f4;border-bottom:1px solid #ddd;color:#111}.cg-menu summary b{color:#c00}.cg-dish{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:0 10px 0 14px;border-bottom:1px solid #eee}.cg-box .cg-dish label{flex:1;display:flex;align-items:center;gap:10px;margin:0;padding:12px 0;font-weight:400;font-size:15px;cursor:pointer}.cg-box .cg-dish [type=checkbox]{width:22px;height:22px;flex:none;margin:0;padding:0;accent-color:#c00}.cg-qty{display:flex;align-items:center;gap:4px}.cg-qty[hidden]{display:none}.cg-qty button{width:38px;height:38px;border:1px solid #222;border-radius:8px;background:#fff;color:#111;font:700 18px system-ui,sans-serif;cursor:pointer}.cg-box .cg-qty input{width:54px;padding:7px 2px;text-align:center;border-width:1px}.cg-box .cg-count{margin:8px 0 0;font-weight:700;color:#111}[data-geo]{width:100%;min-height:46px;margin-bottom:8px;border:2px solid #222;border-radius:10px;background:#fff;color:#111;font:700 15px system-ui,sans-serif;cursor:pointer}.cg-start{flex:1 1 360px;max-width:520px}.cg-start .cg-row{display:flex;flex-wrap:wrap;gap:10px}.cg-start button{flex:1 1 40%;min-height:50px;font:inherit;font-weight:700;border:0;border-radius:10px;background:#25D366;color:#06311A;cursor:pointer}.cg-big{font-size:24px;font-weight:800;margin:6px 0 4px;color:#111}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var pending = null, lastFocus = null;
   var CATERING = '971556492370', MIN = 50; // catering minimum; the restaurant number takes any party size
   var Q = AR ? {
-    city: 'في أي مدينة؟', where: 'ما هو العنوان؟', many: 'كم عدد الضيوف؟', orType: 'أو اكتب العدد', food: 'اختر قائمة جاهزة', own: 'لا، سأختار بنفسي', ownNote: 'اختر الأطباق من قائمتنا واحداً تلو الآخر', dishes: 'اختر أطباقك', addDish: 'أضف طبقاً', noDish: 'يرجى إضافة طبق واحد على الأقل.', remove: 'حذف', when: 'متى المناسبة؟', occ: 'نوع المناسبة', pin: 'موقع خرائط جوجل (اختياري)', pinPh: 'الصق رابط خرائط جوجل', here: '📍 استخدم موقعي الحالي', getting: 'جارٍ تحديد موقعك…', pinOk: 'تمت إضافة الموقع.', pinNo: 'تعذر تحديد الموقع. يرجى لصق رابط خرائط جوجل.', pinBad: 'يرجى لصق رابط خرائط جوجل أو ترك الحقل فارغاً.', guests: 'ضيف', start: 'ابدأ بعدد الضيوف. يستغرق دقيقة واحدة.', past: 'هذا الوقت قد مضى. يرجى اختيار وقت لاحق.', who: 'كيف نتواصل معك؟', how: 'كيف تود الإرسال؟',
+    city: 'في أي مدينة؟', where: 'ما هو العنوان؟', many: 'كم عدد الضيوف؟', orType: 'أو اكتب العدد', food: 'اختر قائمة جاهزة', own: 'لا، سأختار بنفسي', ownNote: 'اختر الأطباق التي تريدها وحدد الكمية', dishes: 'اختر أطباقك', tick: 'اختر أي عدد من الأطباق وحدد الكمية (عدد الحصص).', noDish: 'يرجى اختيار طبق واحد على الأقل.', qty: 'الكمية', less: 'أقل', more: 'أكثر', picked: 'الأطباق المختارة:', when: 'متى المناسبة؟', occ: 'نوع المناسبة', pin: 'موقع خرائط جوجل (اختياري)', pinPh: 'الصق رابط خرائط جوجل', here: '📍 استخدم موقعي الحالي', getting: 'جارٍ تحديد موقعك…', pinOk: 'تمت إضافة الموقع.', pinNo: 'تعذر تحديد الموقع. يرجى لصق رابط خرائط جوجل.', pinBad: 'يرجى لصق رابط خرائط جوجل أو ترك الحقل فارغاً.', guests: 'ضيف', start: 'ابدأ بعدد الضيوف. يستغرق دقيقة واحدة.', past: 'هذا الوقت قد مضى. يرجى اختيار وقت لاحق.', who: 'كيف نتواصل معك؟', how: 'كيف تود الإرسال؟',
     area: 'المنطقة', addr: 'العنوان (المبنى / الشارع / رقم الفيلا)', other: 'إمارة أخرى', next: 'التالي', back: 'رجوع',
     wa: 'إرسال عبر واتساب', form: 'إرسال النموذج', formNote: 'أرسل النموذج وسنتواصل معك، أو أكمل على واتساب.',
     need: 'يرجى إكمال كل الحقول.', phone: 'يرجى إدخال رقم جوال صحيح.', min: 'الحد الأدنى للتموين 50 ضيفاً. للطلبات الأصغر اتصل بالمطعم:',
     sending: 'جارٍ الإرسال…', ok: 'شكرًا! وصلنا طلبك.', okNote: 'سنتواصل معك على الرقم الذي أدخلته.', fail: 'تعذر الإرسال. يرجى الإرسال عبر واتساب.', step: 'الخطوة'
   } : {
-    where: 'Where in Dubai is your event?', many: 'How many guests?', orType: 'Or type the number', food: 'Choose a combo', own: 'No, I will choose myself', ownNote: 'Pick dishes from our menu, one by one', dishes: 'Choose your dishes', addDish: 'Add a dish', noDish: 'Please add at least one dish.', remove: 'Remove', when: 'When is it?', occ: 'Occasion', pin: 'Google Maps pin (optional)', pinPh: 'Paste a Google Maps link', here: '📍 Use my current location', getting: 'Getting your location…', pinOk: 'Pin added.', pinNo: 'Location is not available. Please paste a Google Maps link.', pinBad: 'Please paste a Google Maps link, or leave the pin empty.', guests: 'guests', start: 'Start with the number of guests. It takes one minute.', past: 'That time has already passed. Please choose a later time.', who: 'How do we reach you?', how: 'How would you like to send it?',
+    where: 'Where in Dubai is your event?', many: 'How many guests?', orType: 'Or type the number', food: 'Choose a combo', own: 'No, I will choose myself', ownNote: 'Tick the dishes you want and set the quantity', dishes: 'Choose your dishes', tick: 'Tick as many dishes as you like and set the quantity (portions).', noDish: 'Please tick at least one dish.', qty: 'Quantity', less: 'Less', more: 'More', picked: 'Dishes chosen:', when: 'When is it?', occ: 'Occasion', pin: 'Google Maps pin (optional)', pinPh: 'Paste a Google Maps link', here: '📍 Use my current location', getting: 'Getting your location…', pinOk: 'Pin added.', pinNo: 'Location is not available. Please paste a Google Maps link.', pinBad: 'Please paste a Google Maps link, or leave the pin empty.', guests: 'guests', start: 'Start with the number of guests. It takes one minute.', past: 'That time has already passed. Please choose a later time.', who: 'How do we reach you?', how: 'How would you like to send it?',
     area: 'Area', addr: 'Local address (building / street / villa no.)', other: 'Other emirate', next: 'Next', back: 'Back',
     wa: 'Send on WhatsApp', form: 'Submit the form', formNote: 'Submit the form and we contact you, or continue on WhatsApp.',
     need: 'Please fill in every field.', phone: 'Please enter a valid mobile number.', min: 'Catering starts from 50 guests. For a smaller order, call the restaurant:',
@@ -134,7 +134,7 @@
     var here = location.pathname.match(/\/(catering)\/(?:([a-z0-9-]+)\/)?/) || [];
     if (!v.a && here[2]) v.a = nice(here[2]);
     if (target.guests) v.g = target.guests;
-    v.f = v.f || []; var cat = min > 1; // combos and occasion are for catering only
+    v.f = {}; var cat = min > 1; // combos and occasion are for catering only
     var today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10), step = 0, busy = false;
 
     var m = document.createElement('div'); m.className = 'cg-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'cg-title');
@@ -157,9 +157,15 @@
       { q: Q.food, skip: function () { return !cat; }, html: function () {
         return COMBOS.map(function (c, i) { return combo(c[0], (i + 1) + '. ' + c[0], c[1]); }).join('') + combo('own', Q.own, Q.ownNote); } },
       { q: Q.dishes, skip: function () { return !cat || v.k !== 'own'; }, ids: [], html: function () {
-        return '<div class="cg-f"><label for="cg-dish">' + Q.addDish + '</label><select id="cg-dish"><option value="">' + Q.addDish + '</option>' + DISHES.map(function (c) { return '<optgroup label="' + esc(AR ? c[1] : c[0]) + '">' + c[2].map(function (d) { return '<option>' + esc(d) + '</option>'; }).join('') + '</optgroup>'; }).join('') + '</select></div><ul class="cg-list">' +
-          v.f.map(function (d, i) { return '<li>' + esc(d) + '<button type="button" data-del="' + i + '" aria-label="' + Q.remove + ' ' + esc(d) + '">×</button></li>'; }).join('') + '</ul>'; },
-        ok: function () { return v.f.length > 0 || err(Q.noDish); } },
+        var seen = {};
+        return '<p>' + Q.tick + '</p><div class="cg-menu">' + DISHES.map(function (c, k) {
+          var cn = AR ? c[1] : c[0], names = c[2].map(function (d) { var n = seen[d] ? d + ' (' + c[0] + ')' : d; seen[d] = 1; return n; }); // same dish name in two categories
+          return '<details' + (k === 0 || names.some(function (n) { return v.f[n]; }) ? ' open' : '') + '><summary>' + esc(cn) + ' <b></b></summary>' + names.map(function (n) {
+            var q = v.f[n] || 0;
+            return '<div class="cg-dish"><label><input type="checkbox" data-dish="' + esc(n) + '"' + (q ? ' checked' : '') + '><span dir="ltr">' + esc(n) + '</span></label><span class="cg-qty"' + (q ? '' : ' hidden') + '><button type="button" data-q="-1" aria-label="' + Q.less + ' ' + esc(n) + '">−</button><input type="number" inputmode="numeric" min="1" max="5000" value="' + (q || 1) + '" aria-label="' + Q.qty + ' ' + esc(n) + '"><button type="button" data-q="1" aria-label="' + Q.more + ' ' + esc(n) + '">+</button></span></div>';
+          }).join('') + '</details>'; }).join('') + '</div><p class="cg-count" role="status"></p>'; },
+        after: tally,
+        ok: function () { return Object.keys(v.f).length > 0 || err(Q.noDish); } },
       { q: Q.when, ids: ['d', 't'], html: function () {
         return '<div class="cg-2">' + fld('d', T.f.d, 'type="date" min="' + today + '"') + fld('t', T.f.t, 'type="time"') + '</div>' + (cat ? '<div class="cg-f"><label for="cg-o">' + Q.occ + '</label><select id="cg-o">' + OCC.map(function (o) { return '<option' + (o === v.o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></div>' : ''); },
         ok: function () { if (cat) v.o = $('o').value; return v.d + 'T' + v.t >= new Date(Date.now() + 144e5).toISOString().slice(0, 16) || err(Q.past); } }, // Dubai time
@@ -172,16 +178,29 @@
         ok: function () { v.m = v.m.replace(/[-()\s]/g, ''); return /^\+?[0-9]{7,15}$/.test(v.m) || err(Q.phone); } },
       { q: Q.how, html: function () { return '<pre class="cg-sum">' + esc(brief()) + '</pre><p>' + Q.formNote + '</p><div class="cg-row"><button type="button" class="cg-wa" data-send="wa">' + Q.wa + '</button><button type="button" class="cg-go" data-send="form">' + Q.form + '</button></div>'; } }
     ];
-    function brief() { return 'Name: ' + v.n + '\nMobile: ' + v.m + '\nCity: Dubai\nArea: ' + v.a + '\nAddress: ' + v.ad + (v.p ? '\nGoogle pin: ' + v.p : '') + '\nGuests: ' + v.g + '\nDate: ' + v.d + '\nTime: ' + v.t + (cat ? '\nOccasion: ' + v.o + '\nFood: ' + (v.k === 'own' ? v.f.join(', ') : v.k) : ''); }
+    function brief() { return 'Name: ' + v.n + '\nMobile: ' + v.m + '\nCity: Dubai\nArea: ' + v.a + '\nAddress: ' + v.ad + (v.p ? '\nGoogle pin: ' + v.p : '') + '\nGuests: ' + v.g + '\nDate: ' + v.d + '\nTime: ' + v.t + (cat ? '\nOccasion: ' + v.o + '\nFood: ' + (v.k === 'own' ? dishText() : v.k) : ''); }
     var live = function () { return STEPS.filter(function (s) { return !s.skip || !s.skip(); }); };
     var move = function (d) { var l = live(); step = STEPS.indexOf(l[l.indexOf(STEPS[step]) + d]); draw(); };
+    function dishText() { return Object.keys(v.f).map(function (n) { return v.f[n] + ' x ' + n; }).join(', '); }
+    function tally() { // screen -> v.f, and the counts
+      v.f = {};
+      [].forEach.call(m.querySelectorAll('details'), function (d) {
+        var c = 0;
+        [].forEach.call(d.querySelectorAll('.cg-dish'), function (r) {
+          var b = r.querySelector('[data-dish]'), q = r.querySelector('.cg-qty');
+          q.hidden = !b.checked; if (b.checked) { c++; v.f[b.dataset.dish] = Math.min(5000, Math.max(1, Math.floor(+q.querySelector('input').value) || 1)); }
+        });
+        d.querySelector('summary b').textContent = c ? '(' + c + ')' : '';
+      });
+      var n = Object.keys(v.f).length; m.querySelector('.cg-count').textContent = n ? Q.picked + ' ' + n : ''; if (n) err('');
+    }
     function draw() {
       var s = STEPS[step], l = live(), at = l.indexOf(s);
       m.innerHTML = '<form class="cg-box" novalidate>' + X + '<div class="cg-dots" aria-hidden="true">' + l.map(function (_, i) { return '<i' + (i <= at ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
         '<p>' + Q.step + ' ' + (at + 1) + ' / ' + l.length + '</p><h3 id="cg-title" tabindex="-1">' + s.q + '</h3>' + s.html() + '<div class="cg-err" role="alert"></div>' +
         '<div class="cg-row">' + (step ? '<button type="button" data-back>' + Q.back + '</button>' : '') + (s.ids ? '<button type="submit" class="cg-go">' + Q.next + '</button>' : '') + '</div></form>';
       m.querySelector('.cg-x').onclick = close;
-      (m.querySelector('input') || $('title')).focus();
+      if (s.after) { s.after(); $('title').focus(); } else (m.querySelector('input') || $('title')).focus();
     }
     function next() {
       var s = STEPS[step];
@@ -196,7 +215,11 @@
       if ('back' in b.dataset) { (STEPS[step].ids || []).forEach(function (id) { v[id] = $(id).value.trim(); }); if ($('p')) v.p = $('p').value.trim(); move(-1); }
       else if (b.dataset.size) { $('g').value = b.dataset.size; next(); }
       else if (b.dataset.combo) { v.k = b.dataset.combo; move(1); }
-      else if (b.dataset.del) { v.f.splice(+b.dataset.del, 1); draw(); }
+      else if (b.dataset.q) { // minus at 1 unticks the dish
+        var r = b.closest('.cg-dish'), n = r.querySelector('.cg-qty input'), to = (Math.floor(+n.value) || 0) + +b.dataset.q;
+        if (to < 1) { r.querySelector('[data-dish]').checked = false; r.querySelector('[data-dish]').focus(); }
+        n.value = Math.max(1, to); tally();
+      }
       else if ('geo' in b.dataset) {
         var st = m.querySelector('.cg-geo'), no = function () { st.textContent = Q.pinNo; };
         if (!navigator.geolocation) return no();
@@ -205,7 +228,7 @@
       }
       else if (b.dataset.send && !busy) finish(b.dataset.send);
     });
-    m.addEventListener('change', function (e) { if (e.target.id === 'cg-dish' && e.target.value) { if (v.f.indexOf(e.target.value) < 0) v.f.push(e.target.value); draw(); $('dish').focus(); } });
+    m.addEventListener('input', function (e) { if (e.target.closest('.cg-dish')) tally(); });
     function finish(how) {
       busy = true;
       var text = brief(), where = v.a + ', Dubai';
@@ -220,7 +243,7 @@
           method: 'POST', referrer: 'https://shamiatrestaurant.com/sharjah-catering/al-majaz/', referrerPolicy: 'unsafe-url',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ _subject: 'Shamiat ' + (min > 1 ? 'catering' : 'restaurant') + ' lead · ' + v.g + ' guests · ' + where + ' · ' + v.d, _template: 'table', _captcha: 'false',
-            name: v.n, mobile: v.m, guests: v.g, city: 'Dubai', area: v.a, address: v.ad, date: v.d, time: v.t, occasion: cat ? v.o : '', food: cat ? (v.k === 'own' ? v.f.join(', ') : v.k) : '', google_pin: v.p || '', sent_by: how === 'wa' ? 'WhatsApp' : 'Form (please contact them)', page: location.href, button: (pending && pending.label) || '' })
+            name: v.n, mobile: v.m, guests: v.g, city: 'Dubai', area: v.a, address: v.ad, date: v.d, time: v.t, occasion: cat ? v.o : '', food: cat ? (v.k === 'own' ? dishText() : v.k) : '', google_pin: v.p || '', sent_by: how === 'wa' ? 'WhatsApp' : 'Form (please contact them)', page: location.href, button: (pending && pending.label) || '' })
         }).then(function (r) { return r.json(); }).then(function (r) { if (String(r.success) !== 'true') throw 0; });
       } catch (er) { mail = Promise.reject(er); }
       // keep any text a page form (e.g. order builder) already put in the WhatsApp link
