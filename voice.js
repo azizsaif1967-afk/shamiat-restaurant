@@ -68,6 +68,7 @@
   var ws, inCtx, outCtx, mic, node, src, playAt = 0, playing = [], timer, tick, live = false, lineU = null, lineA = null;
   var tx = [], booking = null, said = false, sent = true, endAt = 0, closing = 0, byeSaid = false, closer, bookedAt = 0;
 
+  // A page may set window.azvForm = { fill(answers) -> what is still missing or wrong, send() -> booking }: the bot then fills and sends that page's form.
   function line(cls, t) { var p = document.createElement('p'); p.className = cls; p.textContent = t; cap.appendChild(p); cap.scrollTop = 1e9; tx.push(p); return p; }
   function b64(buf) { var s = '', u = new Uint8Array(buf); for (var i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
 
@@ -116,7 +117,7 @@
   function finish() {
     if (!live || closing === 2) return; closing = 2; clearTimeout(closer);
     var wait = outCtx ? Math.max(0, (playAt - outCtx.currentTime) * 1000) : 0;
-    setTimeout(function () { if (live) stop('Booked. The call is closed and your details were sent. We will confirm on WhatsApp.', true); }, wait + 500);
+    setTimeout(function () { if (live) stop('Thank you. Your enquiry was sent and the call is closed. We will contact you on WhatsApp.', true); }, wait + 500);
   }
   function fmt(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
 
@@ -145,7 +146,9 @@
           ws.send(JSON.stringify({ clientContent: { turns: [{ role: 'user', parts: [{ text: t.greet }] }], turnComplete: true } }));
           endAt = Date.now() + maxMs;
           timer = setTimeout(function () { stop('Time is up (' + fmt(maxMs) + '). Thank you. For more, use the form or WhatsApp button.', true); }, maxMs);
-          { tEl.textContent = fmt(maxMs); tick = setInterval(function () { tEl.textContent = fmt(endAt - Date.now()); root.classList.toggle('azv-spk', playing.length > 0); }, 250); }
+          var nudged = maxMs <= 120000; // longer calls: 30 s before the end, in a quiet moment, ask the bot to close politely
+          { tEl.textContent = fmt(maxMs); tick = setInterval(function () { tEl.textContent = fmt(endAt - Date.now());
+            if (!nudged && !closing && endAt - Date.now() < 30000 && !playing.length) { nudged = true; ws.send(JSON.stringify({ clientContent: { turns: [{ role: 'user', parts: [{ text: '(System note, not from the caller: the call ends in 20 seconds. In one short sentence, say the team will call back to finish, thank them and say goodbye.)' }] }], turnComplete: true } })); } root.classList.toggle('azv-spk', playing.length > 0); }, 250); }
         }
         var sc = m.serverContent;
         if (sc) {
@@ -158,8 +161,13 @@
         if (m.toolCall) {
           var out = [];
           for (var c of m.toolCall.functionCalls) {
-            if (c.name === 'book_call') booking = c.args || {};
-            out.push({ id: c.id, name: c.name, response: { result: c.name === 'book_call' ? 'booked' : 'unknown tool' } });
+            var res = 'unknown tool', H = window.azvForm, form = H && (c.name === 'fill_form' || c.name === 'book_call'), bad = form ? H.fill(c.args || {}) : [];
+            if (form && c.name === 'fill_form') res = bad.length ? 'filled. Still needed or wrong: ' + bad.join('; ') : 'filled. Nothing is missing';
+            if (c.name === 'book_call') {
+              if (bad.length) res = 'NOT sent. Missing or wrong: ' + bad.join('; ');
+              else { res = 'booked'; if (!booking) { booking = form ? H.send(c.args) : c.args || {}; } }
+            }
+            out.push({ id: c.id, name: c.name, response: { result: res } });
           }
           ws.send(JSON.stringify({ toolResponse: { functionResponses: out } }));
           if (booking && !closing) { closing = 1; bookedAt = Date.now(); byeSaid = false; st.textContent = 'Booking done. Closing the call…'; closer = setTimeout(finish, 12000); } // fallback if no goodbye turn
