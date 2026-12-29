@@ -285,6 +285,11 @@
             name: v.n, mobile: v.m, guests: v.g, city: 'Dubai', area: v.a, address: v.ad, date: v.d, time: v.t, occasion: cat ? v.o : '', food: cat ? (v.k === 'own' ? dishText(v) : v.k) : '', google_pin: v.p || '', sent_by: how === 'wa' ? 'WhatsApp' : 'Form (please contact them)', page: location.href, button: (pending && pending.label) || '' })
         }).then(function (r) { return r.json(); }).then(function (r) { if (String(r.success) !== 'true') throw 0; });
       } catch (er) { mail = Promise.reject(er); }
+      // email service down: the form still reaches Aziz on WhatsApp through his own API (the WhatsApp button does not need it)
+      if (how !== 'wa') mail = Promise.race([mail, new Promise(function (ok, no) { setTimeout(no, 12000); })]).catch(function () {
+        return fetch('https://azizsaif-voice-api.vercel.app/api/karak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'message', name: v.n, phone: v.m, text: text, page: location.pathname }) })
+          .then(function (r) { if (!r.ok) throw 0; });
+      });
       // keep any text a page form (e.g. order builder) already put in the WhatsApp link
       var extra = ''; try { if (pending && pending.url) extra = new URL(pending.url).searchParams.get('text') || ''; } catch (er) {}
       if (/___/.test(extra)) extra = ''; // blank page template, the quiz already covers it
