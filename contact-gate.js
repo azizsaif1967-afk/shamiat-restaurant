@@ -355,5 +355,8 @@
   Object.assign(vs.dataset, { agent: 'shamiatorder', maxSec: '240', float: '', color: '#C45A3D', bottom: '96', bottomMobile: '150', label: 'Order by voice · اطلب بصوتك', hint: AR ? 'تحدث بالعربية أو الإنجليزية ونملأ نموذج التموين عنك.' : 'Speak in English, Arabic, Hindi or Urdu. We fill in the catering form for you.' });
   document.head.appendChild(vs);
 
+  /* "Ask anything" search in the header; not on the old copy at azizsaif.com, which has no index */
+  if (/shamiatrestaurant\.com$|^localhost$/.test(location.hostname)) { var ss = document.createElement('script'); ss.src = '/site-search.js'; ss.defer = true; document.head.appendChild(ss); }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
